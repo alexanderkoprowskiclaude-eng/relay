@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Relay — kleine Apps für Claude Artifacts</title>
-<meta name="description" content="Relay ist eine Sammlung kleiner, ruhiger Apps für Claude Artifacts. Jede App lässt sich einzeln mit einem Prompt in Claude installieren.">
+<title>Relay — small apps for Claude Artifacts</title>
+<meta name="description" content="Relay is a set of small, calm apps for Claude Artifacts. Install each app on its own with a single prompt in Claude.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect x='8' y='8' width='240' height='240' rx='56' fill='%23F5F4ED'/%3E%3Cpath d='M62 128L130 82M126 174L194 128' stroke='%23C5623F' stroke-width='46' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
@@ -61,38 +61,38 @@ dialog textarea{width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;color:
 <header>
  <svg class="logo" width="36" height="36" viewBox="0 0 256 256" aria-hidden="true"><rect x="8" y="8" width="240" height="240" rx="56" fill="#F5F4ED"/><path d="M62 128L130 82M126 174L194 128" stroke="#C5623F" stroke-width="46" stroke-linecap="round"/></svg>
  <strong>Relay</strong>
- <button id="theme" type="button" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+ <button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
 
 <section class="hero">
- <h1>Kleine Apps,<br>gebaut für <em>Claude&nbsp;Artifacts</em>.</h1>
- <p class="lead">Relay ist ein Ökosystem aus ruhigen Einzel-Apps fürs Handy und den PC. Jede App ist eine einzige HTML-Datei und lässt sich mit einem Prompt in dein Claude installieren. Deine Daten bleiben in deinem Konto.</p>
+ <h1>Small apps,<br>built for <em>Claude&nbsp;Artifacts</em>.</h1>
+ <p class="lead">Relay is an ecosystem of calm, single-purpose apps for phone and desktop. Each app is one HTML file you install into your Claude with one prompt. Your data stays in your own account.</p>
 </section>
 
 <h2>Apps</h2>
-<p id="status">Lädt …</p>
+<p id="status">Loading …</p>
 <div class="apps" id="apps"></div>
 
-<h2>So installierst du eine App</h2>
+<h2>How to install an app</h2>
 <ol class="steps">
- <li><b>Prompt kopieren</b><span>Bei der App auf „Installieren“ tippen. Der Install-Prompt landet in deiner Zwischenablage.</span></li>
- <li><b>In Claude einfügen</b><span>Einen neuen Chat auf claude.ai oder in der Claude-App öffnen und den Prompt senden.</span></li>
- <li><b>Loslegen</b><span>Claude veröffentlicht die App als privates Artifact. Teilen kannst du sie später selbst.</span></li>
+ <li><b>Copy the prompt</b><span>Tap “Install” on an app. Its install prompt is copied to your clipboard.</span></li>
+ <li><b>Paste it into Claude</b><span>Open a new chat on claude.ai or in the Claude app and send the prompt.</span></li>
+ <li><b>Start using it</b><span>Claude publishes the app as a private artifact. You can share it later if you like.</span></li>
 </ol>
 
 <footer>
- <span>MIT-Lizenz</span>
- <a href="#" id="gh">Quellcode auf GitHub</a>
- <span>Ein Community-Projekt, nicht von Anthropic.</span>
+ <span>MIT license</span>
+ <a href="#" id="gh">Source on GitHub</a>
+ <span>A community project, not made by Anthropic.</span>
 </footer>
 </main>
 <div id="toast" role="status" hidden></div>
-<dialog id="pdlg" aria-labelledby="ph"><h2 id="ph">Prompt kopieren</h2><p>Kopieren ging hier nicht automatisch. Markiere den Text, kopiere ihn und füge ihn in Claude ein.</p><textarea id="ptext" rows="9" readonly aria-label="Install-Prompt"></textarea><form method="dialog"><button>Schließen</button></form></dialog>
+<dialog id="pdlg" aria-labelledby="ph"><h2 id="ph">Copy the prompt</h2><p>Automatic copying did not work here. Select the text, copy it and paste it into Claude.</p><textarea id="ptext" rows="9" readonly aria-label="Install prompt"></textarea><form method="dialog"><button>Close</button></form></dialog>
 
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-// Hell/Dunkel: ohne gespeicherte Wahl gilt die System-Einstellung.
+// Light/dark: without a saved choice, the system setting applies.
 const setTheme=t=>{const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme};
 try{setTheme(localStorage.getItem('relay-theme'))}catch(e){}
 $('theme').onclick=()=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(e){}};
@@ -102,11 +102,11 @@ function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout
 
 function installPrompt(repo,id,app){
  const raw=`https://raw.githubusercontent.com/${repo}/main/apps/${id}/`;
- return `Installiere die Relay-App „${app.name}“ als neues Artifact für mich:
-1. Lade ${raw}index.html und ${raw}thumb.png.
-2. Veröffentliche beide Dateien als neues Artifact mit dem Titel „${app.name}“ und dem Icon „${app.icon}“.
-3. Lade ${raw}relay.json und deklariere danach genau die Fähigkeiten aus dem Feld „capabilities“.
-Ändere den Code nicht. Gib mir zum Schluss den Link.`;
+ return `Install the Relay app "${app.name}" as a new artifact for me:
+1. Fetch ${raw}index.html and ${raw}thumb.png.
+2. Publish both files as a new artifact titled "${app.name}" with the icon "${app.icon}".
+3. Fetch ${raw}relay.json, then declare exactly the capabilities from its "capabilities" field.
+Do not change the code. Give me the link at the end.`;
 }
 
 (async()=>{
@@ -119,15 +119,15 @@ function installPrompt(repo,id,app){
    card.style.animationDelay=i*60+'ms';
    img.src=`apps/${id}/thumb.png`;img.alt='';img.loading='lazy';
    app.features.forEach(f=>chips.append(el('li','',f)));
-   const go=el('button','go','Installieren'),code=el('a','btn','Code');go.type='button';
+   const go=el('button','go','Install'),code=el('a','btn','Code');go.type='button';
    code.href=`https://github.com/${reg.repo}/tree/main/apps/${id}`;
    go.onclick=async()=>{const p=installPrompt(reg.repo,id,app);
-    try{await navigator.clipboard.writeText(p);toast('Prompt kopiert. Jetzt in einem neuen Claude-Chat einfügen.')}
+    try{await navigator.clipboard.writeText(p);toast('Prompt copied. Now paste it into a new Claude chat.')}
     catch{$('ptext').value=p;$('pdlg').showModal();$('ptext').select()}};
    acts.append(go,code);inn.append(el('h3','',app.name),el('p','',app.tagline),chips,acts);card.append(img,inn);$('apps').append(card);
   });
   $('status').hidden=true;
- }catch(e){$('status').textContent='Die App-Liste konnte nicht geladen werden. Öffne die Seite über GitHub Pages oder einen lokalen Server.'}
+ }catch(e){$('status').textContent='The app list could not be loaded. Open this page via GitHub Pages or a local server.'}
 })();
 </script>
 </body>

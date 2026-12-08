@@ -1,14 +1,28 @@
 {
   "name": "Relay Sketch",
   "icon": "pencil",
-  "tagline": "Grob zeichnen, an Claude geben.",
-  "features": ["Stift, Formen, Pfeile, Text", "Füllen und Radierer", "Fotos bemalen", "Skizzen für Claude speichern", "Privat und Team"],
+  "tagline": "Sketch it rough, hand it to Claude.",
+  "features": [
+    "Pen, shapes, arrows, text",
+    "Fill and eraser",
+    "Draw on photos",
+    "Save sketches for Claude",
+    "Private and team"
+  ],
   "capabilities": {
     "assets": {},
     "db": {
       "rules": [
-        { "path": "", "read": "owner", "write": "owner" },
-        { "path": "teamskizzen", "read": "interact", "write": "interact" }
+        {
+          "path": "",
+          "read": "owner",
+          "write": "owner"
+        },
+        {
+          "path": "teamskizzen",
+          "read": "interact",
+          "write": "interact"
+        }
       ]
     },
     "desktop": {},

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relay Sketch</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Relay Sketch, auch Skizzenblock, ist eine einfache Paint-App für grobe Skizzen mit Stift, Linie, Pfeil, Formen, Füllwerkzeug, Text, Radierer und Bild-Upload zum Bemalen von Fotos. Skizzen lassen sich mit einer Notiz für Claude speichern, als Bild kopieren oder herunterladen.">
+<meta name="claude:search" content="Relay Sketch is a simple paint app for rough sketches with pen, line, arrow, shapes, fill, text, eraser and image upload for drawing on photos. Sketches can be saved for Claude with a note, copied as an image or downloaded.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:#f5f4ed;--panel:#faf9f5;--ink:#141413;--muted:#6b6862;--line:#e3e0d5;--acc:#C5623F;--paper:#faf9f5;--shadow:#1414131f}
@@ -31,8 +31,8 @@ button:disabled{opacity:.4}
 </head>
 <body>
 <main>
-<h1><svg width="42" height="42" viewBox="354 57 516 516" aria-hidden="true"><rect x="354" y="57" width="516" height="516" rx="120" fill="#F5F4ED"/><g fill="#C5623F" stroke="#C5623F" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(626 262) rotate(-34)" stroke-width="22" d="M-172 0L-88-46H112a46 46 0 0 1 0 92H-88Z"/><path fill="none" stroke-width="56" d="M470 424C540 470 598 462 650 432S744 400 790 424"/></g></svg>Relay Sketch<button id="theme" type="button" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></h1>
-<p id="sub">Grob zeichnen, an Claude geben.</p>
+<h1><svg width="42" height="42" viewBox="354 57 516 516" aria-hidden="true"><rect x="354" y="57" width="516" height="516" rx="120" fill="#F5F4ED"/><g fill="#C5623F" stroke="#C5623F" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(626 262) rotate(-34)" stroke-width="22" d="M-172 0L-88-46H112a46 46 0 0 1 0 92H-88Z"/><path fill="none" stroke-width="56" d="M470 424C540 470 598 462 650 432S744 400 790 424"/></g></svg>Relay Sketch<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></h1>
+<p id="sub">Sketch it rough, hand it to Claude.</p>
 
 <style>
 .row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
@@ -65,7 +65,7 @@ button[data-w][aria-pressed=true],#grid[aria-pressed=true]{border-color:var(--ac
 #tools button[aria-pressed=true]{color:#fff;font-weight:600}
 .pop{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:596px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px;box-shadow:0 8px 28px var(--shadow);animation:up .2s cubic-bezier(.3,.7,.2,1)}
 .pop[hidden]{display:none}
-#tools [data-t=move]{display:none}   /* Mauszeiger nur am PC */
+#tools [data-t=move]{display:none}   /* Pointer tool only on desktop */
 #fills,#pens{right:auto;margin:0;width:156px}
 .pop button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;background:none;border:0;border-radius:14px;font-size:11px}
 .pop button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
@@ -77,21 +77,21 @@ button[data-w][aria-pressed=true],#grid[aria-pressed=true]{border-color:var(--ac
 </style>
 
 <div class="row" id="style">
-<button class="sw" data-c="#141413" aria-label="Schwarz" aria-pressed="true"></button>
-<button class="sw" data-c="#C5623F" aria-label="Terrakotta"></button>
-<button class="sw" data-c="#4a78b5" aria-label="Blau"></button>
-<button class="sw" data-c="#6a8f55" aria-label="Grün"></button>
-<button class="sw" id="own" type="button" aria-label="Eigene Farbe wählen" aria-pressed="false">+</button>
+<button class="sw" data-c="#141413" aria-label="Black" aria-pressed="true"></button>
+<button class="sw" data-c="#C5623F" aria-label="Terracotta"></button>
+<button class="sw" data-c="#4a78b5" aria-label="Blue"></button>
+<button class="sw" data-c="#6a8f55" aria-label="Green"></button>
+<button class="sw" id="own" type="button" aria-label="Pick your own color" aria-pressed="false">+</button>
 <span class="sp"></span>
-<button data-w="3">Dünn</button><button data-w="6" aria-pressed="true">Mittel</button><button data-w="14">Dick</button>
+<button data-w="3">Thin</button><button data-w="6" aria-pressed="true">Medium</button><button data-w="14">Thick</button>
 </div>
 <div class="row" id="acts">
-<button id="undo" aria-label="Rückgängig">↶</button>
-<button id="redo" aria-label="Wiederholen">↷</button>
-<button id="clear" aria-label="Alles leeren">Leeren</button>
+<button id="undo" aria-label="Undo">↶</button>
+<button id="redo" aria-label="Redo">↷</button>
+<button id="clear" aria-label="Clear everything">Clear</button>
 <span class="sp"></span>
-<button id="grid" aria-pressed="false">Raster</button>
-<button id="format">Hoch</button>
+<button id="grid" aria-pressed="false">Grid</button>
+<button id="format">Portrait</button>
 </div>
 
 <style>
@@ -114,7 +114,7 @@ button[data-w][aria-pressed=true],#grid[aria-pressed=true]{border-color:var(--ac
 #tdone{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 body.typing #tools{display:none}
 </style>
-<div id="stage"><canvas id="cv" width="900" height="1200" aria-label="Zeichenfläche"></canvas><textarea id="txt" rows="1" aria-label="Text auf der Zeichnung" autocapitalize="sentences"></textarea><div id="mirror" aria-hidden="true"></div><div id="tbar"><button id="tdone" type="button">✓ Fertig</button><button id="tdel" type="button">Löschen</button></div></div>
+<div id="stage"><canvas id="cv" width="900" height="1200" aria-label="Drawing canvas"></canvas><textarea id="txt" rows="1" aria-label="Text on the drawing" autocapitalize="sentences"></textarea><div id="mirror" aria-hidden="true"></div><div id="tbar"><button id="tdone" type="button">✓ Done</button><button id="tdel" type="button">Delete</button></div></div>
 
 <style>
 textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;resize:vertical;font:19px/1.4 var(--head)}
@@ -122,8 +122,8 @@ textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-
 #save{flex:1 0 100%}#upload,#copy,#dl{flex:1 1 auto;padding:0 8px;font-size:15px}
 #status{color:var(--muted);min-height:1.4em;margin:0 0 10px}
 </style>
-<textarea id="note" rows="2" placeholder="Was soll Claude damit machen? (optional)"></textarea>
-<div class="row" id="saves"><button id="save" disabled>Für Claude speichern</button><button id="upload" type="button">Bild hochladen</button><button id="copy">Kopieren</button><button id="dl" hidden>PNG laden</button></div>
+<textarea id="note" rows="2" placeholder="What should Claude do with it? (optional)"></textarea>
+<div class="row" id="saves"><button id="save" disabled>Save for Claude</button><button id="upload" type="button">Upload image</button><button id="copy">Copy</button><button id="dl" hidden>Download PNG</button></div>
 <p id="status" role="status"></p>
 
 <style>
@@ -143,28 +143,28 @@ h2{font:500 20px var(--head);margin:24px 0 8px}
 #list .mk{display:flex;gap:4px;margin-top:4px}#list .mk button{flex:1;min-height:32px;padding:0 4px;font-size:13px}#list .mk button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
 .scope{display:flex;gap:6px;margin:24px 0 0}.scope button{flex:1}.scope button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
 </style>
-<div class="scope" id="scope"><button id="sme" type="button" aria-pressed="true">Privat</button><button id="steam" type="button" aria-pressed="false">Team</button></div>
-<h2>Gespeicherte Skizzen</h2>
+<div class="scope" id="scope"><button id="sme" type="button" aria-pressed="true">Private</button><button id="steam" type="button" aria-pressed="false">Team</button></div>
+<h2>Saved sketches</h2>
 <ul id="list"></ul>
-<p id="empty" style="color:var(--muted)">Noch keine gespeichert.</p>
+<p id="empty" style="color:var(--muted)">Nothing saved yet.</p>
 
-<div id="tools" role="toolbar" aria-label="Werkzeuge"><button type="button" data-t="move" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12.5 10.5h-6l3 6.2-2.8 1.3-2.9-6.3L6 18.5z"/></svg><span>Zeiger</span></button><button type="button" data-g="pens" aria-pressed="true" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Stift</span></button><button type="button" data-t="line" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"/></svg><span>Linie</span></button><button type="button" data-t="arrow" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M10 5h9v9"/></svg><span>Pfeil</span></button><button type="button" data-g="shapes" aria-pressed="false" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8v8H3zM17 13l5 8H12zM17.500 3a4 4 0 1 0 .010 0"/></svg><span>Formen</span></button><button type="button" data-g="fills" aria-pressed="false" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7-7 7zM5 11h14M21 15s1.5 2 1.5 3.2a1.5 1.5 0 0 1-3 0C19.500 17 21 15 21 15z"/></svg><span>Füllen</span></button><button type="button" data-t="text" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button><button type="button" data-t="erase" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l9-10 7 6-7 8H8zM9 11l7 6M13 20h7"/></svg><span>Radierer</span></button></div>
-<div class="pop" id="pens" hidden><button type="button" data-p="pen" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Stift</span></button><button type="button" data-p="mark" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-3 3v3h6l2-2M9 14l7-10 5 4-7 10zM3 21h18"/></svg><span>Marker</span></button></div>
-<div class="pop" id="shapes" hidden><button type="button" data-s="rect" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg><span>Rechteck</span></button><button type="button" data-s="round" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/></svg><span>Abgerundet</span></button><button type="button" data-s="ellipse" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 7 0 1 0 18 0a9 7 0 1 0-18 0"/></svg><span>Ellipse</span></button><button type="button" data-s="tri" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg><span>Dreieck</span></button><button type="button" data-s="diamond" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span>Raute</span></button></div>
-<div class="pop" id="fills" hidden><button type="button" data-a="1" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z" fill="currentColor"/></svg><span>Deckend</span></button><button type="button" data-a="0.35" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z" fill="currentColor" fill-opacity=".35"/></svg><span>Transparent</span></button></div>
+<div id="tools" role="toolbar" aria-label="Tools"><button type="button" data-t="move" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12.5 10.5h-6l3 6.2-2.8 1.3-2.9-6.3L6 18.5z"/></svg><span>Pointer</span></button><button type="button" data-g="pens" aria-pressed="true" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Pen</span></button><button type="button" data-t="line" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"/></svg><span>Line</span></button><button type="button" data-t="arrow" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M10 5h9v9"/></svg><span>Arrow</span></button><button type="button" data-g="shapes" aria-pressed="false" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8v8H3zM17 13l5 8H12zM17.500 3a4 4 0 1 0 .010 0"/></svg><span>Shapes</span></button><button type="button" data-g="fills" aria-pressed="false" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7-7 7zM5 11h14M21 15s1.5 2 1.5 3.2a1.5 1.5 0 0 1-3 0C19.500 17 21 15 21 15z"/></svg><span>Fill</span></button><button type="button" data-t="text" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button><button type="button" data-t="erase" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l9-10 7 6-7 8H8zM9 11l7 6M13 20h7"/></svg><span>Eraser</span></button></div>
+<div class="pop" id="pens" hidden><button type="button" data-p="pen" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Pen</span></button><button type="button" data-p="mark" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-3 3v3h6l2-2M9 14l7-10 5 4-7 10zM3 21h18"/></svg><span>Marker</span></button></div>
+<div class="pop" id="shapes" hidden><button type="button" data-s="rect" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg><span>Rectangle</span></button><button type="button" data-s="round" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/></svg><span>Rounded</span></button><button type="button" data-s="ellipse" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 7 0 1 0 18 0a9 7 0 1 0-18 0"/></svg><span>Ellipse</span></button><button type="button" data-s="tri" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg><span>Triangle</span></button><button type="button" data-s="diamond" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span>Diamond</span></button></div>
+<div class="pop" id="fills" hidden><button type="button" data-a="1" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z" fill="currentColor"/></svg><span>Solid</span></button><button type="button" data-a="0.35" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z" fill="currentColor" fill-opacity=".35"/></svg><span>Transparent</span></button></div>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
 <dialog id="dlg" aria-labelledby="dh">
-<h2 id="dh" tabindex="-1" autofocus>Eigene Farbe</h2>
+<h2 id="dh" tabindex="-1" autofocus>Custom color</h2>
 <div class="pk">
-<div id="sv" tabindex="0" role="application" aria-label="Sättigung und Helligkeit, mit Pfeiltasten ändern"><span class="knob"></span></div>
-<div id="hue" tabindex="0" role="slider" aria-label="Farbton" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="360"><span class="knob"></span></div>
+<div id="sv" tabindex="0" role="application" aria-label="Saturation and brightness, change with arrow keys"><span class="knob"></span></div>
+<div id="hue" tabindex="0" role="slider" aria-label="Hue" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="360"><span class="knob"></span></div>
 </div>
 <div class="pv"><span id="chip"></span><span id="hex"></span></div>
-<div class="dr"><button id="cancel" type="button">Abbrechen</button><button id="ok" type="button">Übernehmen</button></div>
+<div class="dr"><button id="cancel" type="button">Cancel</button><button id="ok" type="button">Apply</button></div>
 </dialog>
 <style>
-/* PC-Ansicht: Werkzeuge links, Zeichnung in der Mitte, Einstellungen rechts */
+/* Desktop view: tools on the left, drawing in the middle, settings on the right */
 @media (min-width:900px){
 main{max-width:1280px;padding:24px 28px 40px 128px;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:repeat(10,auto) 1fr;column-gap:24px;align-content:start}
 main>h1,main>#sub{grid-column:1/-1}
@@ -188,7 +188,7 @@ body.drop #cv{outline:3px dashed var(--acc);outline-offset:4px}
 const $=s=>document.querySelector(s), cv=$('#cv'), cx=cv.getContext('2d',{willReadFrequently:true}), base=document.createElement('canvas');
 let pen='pen', shape='rect', alpha=1, ops=[], redo=[], cur=null, tool='pen', color='#141413', width=6, land=false, edit=null, tap=null, hideId=null, held=[], holdDraw=null;
 const PAPER='#faf9f5';
-// Hell/Dunkel: ohne gespeicherte Wahl gilt die System-Einstellung.
+// Light/dark: without a saved choice, the system setting applies.
 const setTheme=t=>{const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme};
 try{setTheme(localStorage.getItem('relay-theme'))}catch(e){}
 $('#theme').onclick=()=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(e){}};
@@ -208,7 +208,7 @@ function wrap(g,text,max){
     out.push(line)}
   return out;
 }
-// Geänderte oder gelöschte Texte bleiben im Verlauf, damit ↶ sie zurückholt.
+// Changed or deleted texts stay in the history so ↶ can bring them back.
 const gone=()=>new Set(ops.flatMap(o=>o.rep||[]));
 function region(g,o){
   const W=g.canvas.width,H=g.canvas.height,x=Math.floor(o.p[0][0]),y=Math.floor(o.p[0][1]);
@@ -220,7 +220,7 @@ function region(g,o){
   const add=i=>{if(!m[i]&&same(i)){m[i]=1;q[n++]=i}};
   add(y*W+x);
   for(let h=0;h<n;h++){const i=q[h],c=i%W;if(c)add(i-1);if(c<W-1)add(i+1);if(i>=W)add(i-W);if(i<W*(H-1))add(i+W)}
-  // Bei leeren Flächen 2 px unter die Linien ziehen, damit kein heller Rand bleibt.
+  // For empty areas, reach 2 px under the lines so no light edge remains.
   if(empty)for(let r=0;r<2;r++){const edge=[];
     for(let i=0;i<W*H;i++)if(!m[i]&&((i%W&&m[i-1])||(i%W<W-1&&m[i+1])||m[i-W]||m[i+W]))edge.push(i);
     for(const i of edge)m[i]=1}
@@ -244,7 +244,7 @@ function geometry(id){
 }
 const chain=id=>{const o=ops.find(x=>x.id===id);return o?.t==='group'?[id,...o.items.flatMap(chain)]:[id]};
 const replaced=()=>new Set(ops.flatMap(o=>o.over||[]));
-// Rahmen eines Objekts auf dem Blatt, aus seinen Daten statt aus Pixeln
+// An object's bounds on the sheet, from its data rather than from pixels
 function boxOf(o){
   let a,b,c,d;
   if(o.t==='group'){
@@ -268,8 +268,8 @@ function boxOf(o){
   a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(cv.width,Math.ceil(c));d=Math.min(cv.height,Math.ceil(d));
   if(c>a&&d>b)return{x:a,y:b,w:c-a,h:d-b};
 }
-// Zusammenlegen ohne Verdunkeln: zwei durchsichtige Flächen bleiben so durchsichtig wie eine.
-// Gerechnet wird nur im Bereich des neuen Stücks.
+// Merge without darkening: two transparent areas stay as transparent as one.
+// Only the area of the new piece is computed.
 function merge(g,src,wx,wy,srcOnTop,soft){
   const mine={x:wx,y:wy,w:src.width,h:src.height};
   const meets=soft&&(g.soft||=[]).some(q=>q.x<mine.x+mine.w&&mine.x<q.x+q.w&&q.y<mine.y+mine.h&&mine.y<q.y+q.h);
@@ -291,7 +291,7 @@ function merge(g,src,wx,wy,srcOnTop,soft){
   }
   g.putImageData(img,x,y);
 }
-// Einmal berechnete Füllflächen und Ebenen merken
+// Cache fill areas and layers once computed
 const fillCache=new WeakMap(),layerCache=new Map();
 function paintFill(g,o){
   if(!o.of&&!o.runs)region(g,o);
@@ -307,7 +307,7 @@ function paintFill(g,o){
   if(!o.under){g.save();g.globalCompositeOperation='destination-out';g.drawImage(f.mask,f.b.x,f.b.y);g.restore()}
   merge(g,f.tint,f.b.x,f.b.y,false,o.a<1);
 }
-// In eine Form getippt: ganze Form füllen, außer freie Striche teilen sie auf
+// Tapped inside a shape: fill the whole shape, unless freehand strokes split it
 function shapeAt([x,y]){
   const dead=gone();
   for(const o of [...ops].reverse()){
@@ -329,7 +329,7 @@ function fillAt(at){
   if(shape){const ids=chain(shape.id);Object.assign(f,{of:shape.id,under:true,over:ops.filter(x=>x.t==='fill'&&ids.includes(x.of)).map(x=>x.id)})}
   return f;
 }
-// Verschobenes: eigene Ebene aus Form, Füllung und Radierspuren, dann versetzt aufs Blatt
+// Moved items: own layer of shape, fill and eraser marks, then drawn offset onto the sheet
 function layer(items,cuts){
   const off=replaced(),key=[cv.width,cv.height,items,cuts,items.flatMap(chain).filter(id=>off.has(id))].join('|');
   let l=layerCache.get(key);if(l)return l;
@@ -371,7 +371,7 @@ function render(){
   if(cur){cx.drawImage(base,0,0);draw(cx,cur)}else{const dead=gone(),off=replaced();for(const o of ops)if(!(o.id&&(off.has(o.id)||dead.has(o.id)||o.id===hideId||held.includes(o.id))))draw(cx,o);keep()}
   buttons();
 }
-function persist(){const put=list=>localStorage.setItem(KEY,JSON.stringify({ops:list,land,note:$('#note').value}));try{put(ops)}catch(e){try{put(ops.filter(o=>o.t!=='clear'))}catch(x){status('Entwurf zu groß für den lokalen Speicher. Bitte „Für Claude speichern“.')}}}
+function persist(){const put=list=>localStorage.setItem(KEY,JSON.stringify({ops:list,land,note:$('#note').value}));try{put(ops)}catch(e){try{put(ops.filter(o=>o.t!=='clear'))}catch(x){status('Draft too large for local storage. Please use “Save for Claude”.')}}}
 let persistTimer;addEventListener('pagehide',()=>{clearTimeout(persistTimer);persist()});
 const imgs=new Map();
 function load(src){let i=imgs.get(src);if(!i){i=new Image();i.src=src;imgs.set(src,i)}return i}
@@ -381,7 +381,7 @@ function applyBg(){
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   if(o)load(o.src);
   cv.style.backgroundImage=o?`url("${o.src}")`:'';cv.style.backgroundSize=o?'100% 100%':'';
-  $('#format').textContent=o?'Foto':land?'Quer':'Hoch';$('#format').disabled=!!o;fit();
+  $('#format').textContent=o?'Photo':land?'Landscape':'Portrait';$('#format').disabled=!!o;fit();
 }
 function setFormat(l){land=l;render()}
 async function addImage(url){
@@ -389,7 +389,7 @@ async function addImage(url){
   const f=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
   c.width=Math.max(1,Math.round(i.naturalWidth*f));c.height=Math.max(1,Math.round(i.naturalHeight*f));
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
-  // kleinere Bilder auf 1200 px Zeichenfläche hochziehen, damit Strichstärken gleich wirken
+  // Scale smaller images up to a 1200 px canvas so stroke widths look the same
   const up=1200/Math.max(c.width,c.height),src=c.toDataURL('image/jpeg',.82);
   await load(src).decode();
   settling?.();const h0=$('#stage').offsetHeight;
@@ -400,7 +400,7 @@ $('#upload').onclick=()=>{commitText();closePops();$('#file').click()};
 $('#file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const url=URL.createObjectURL(f);
-  try{await addImage(url);status('Bild eingefügt. Du kannst darauf zeichnen.')}catch(x){status('Dieses Bild konnte nicht geöffnet werden.')}
+  try{await addImage(url);status('Image added. You can draw on it.')}catch(x){status('This image could not be opened.')}
   URL.revokeObjectURL(url);
 };
 let vw=0,vh=0;
@@ -413,11 +413,11 @@ function metrics(s,fs){
   const lines=wrap(cx,s,cv.width-16),w=Math.max(1,...lines.map(l=>cx.measureText(l).width));
   cx.restore();return{lines,w,h:lines.length*fs*1.2};
 }
-// Beim Tippen zeichnet der Canvas selbst den Text; das Feld darüber ist unsichtbar und liefert nur den Cursor.
+// While typing, the canvas draws the text itself; the field on top is invisible and only provides the caret.
 function place(){
   if(!edit||edit.lift)return;
   const t=$('#txt'),m=$('#mirror'),fs=edit.fs,f=cv.clientWidth/cv.width,px=fs*f,real=Math.max(16,px);
-  // Manche Handys vergrößern Text in Feldern; diesen Faktor messen und ausgleichen
+  // Some phones enlarge text in inputs; measure that factor and compensate
   const probe='Hamburgefonstiv 0123456789';
   m.style.font=fontOf(real);m.textContent=probe;
   cx.save();cx.font=fontOf(real);const zoom=m.getBoundingClientRect().width/cx.measureText(probe).width||1;cx.restore();
@@ -433,10 +433,10 @@ function place(){
   bar.style.left=Math.max(0,Math.min(left,$('#stage').clientWidth-bar.offsetWidth))+'px';
   bar.style.top=(top>52?top-48:top+h*f+14)+'px';
 }
-// Langes Drücken: der Text ploppt auf, löst sich vom Blatt und folgt dem Finger
+// Long press: the text pops up, lifts off the sheet and follows the finger
 const HOLD=350;
-// Absetzen: eine weiche Bewegung ohne Überschwingen und ohne Überblenden.
-// Erst am Ende erscheint das Ergebnis auf der Fläche (done); jede neue Eingabe beendet es sofort.
+// Drop: a soft motion without overshoot and without crossfade.
+// The result appears on the canvas only at the end (done); any new input finishes it at once.
 let settling=null;
 function settle(el,end,done,tick){
   settling?.();
@@ -452,7 +452,7 @@ function settle(el,end,done,tick){
   settling=finish;a.onfinish=finish;
 }
 ['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>settling?.(),true));
-// Kleine Abläufe: frame(k) läuft von 0 bis 1, jede neue Eingabe springt direkt ans Ende
+// Small animations: frame(k) runs from 0 to 1; any new input jumps straight to the end
 function run(ms,ease,frame){
   settling?.();
   let raf=0,t0;
@@ -466,7 +466,7 @@ function run(ms,ease,frame){
 }
 const copy=c=>{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);return t};
 
-// 1. Füllen breitet sich vom Fingertipp aus. Im Kreis wird ersetzt statt überlagert, so dunkelt nichts ab.
+// 1. Fill spreads out from the tap. Inside the circle it replaces instead of overlaying, so nothing darkens.
 function pour(at){
   settling?.();
   if(calm.matches)return add(fillAt(at));
@@ -482,7 +482,7 @@ function pour(at){
   });
 }
 
-// 2. Gespeichert: eine kleine Kopie löst sich vom Blatt und gleitet in die Liste
+// 2. Saved: a small copy lifts off the sheet and glides into the list
 let arriving=null;const fresh=new Map();
 async function fly(url,id){
   const find=()=>document.querySelector(`#list li[data-id="${id}"]`);
@@ -493,7 +493,7 @@ async function fly(url,id){
   const tw=Math.min(to.width||140,200),th=100,k=Math.min(tw/from.width,th/from.height),w=from.width*k,h=from.height*k;
   const bar=$('#tools').getBoundingClientRect(),floor=bar.width>bar.height?bar.top:innerHeight;
   let x=to.left+(tw-w)/2,y=to.top+(th-h)/2;
-  const below=y+h/2>floor;   // Liste liegt noch unter dem Bildschirm: hinter die Leiste gleiten
+  const below=y+h/2>floor;   // List is still below the screen: glide behind the toolbar
   if(below){x=from.left+(from.width-w)/2;y=floor+4}
   const el=document.createElement('img');el.className='fly';el.alt='';el.src=url;
   Object.assign(el.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});
@@ -506,14 +506,14 @@ async function fly(url,id){
   ],{duration:820,fill:'forwards'}).onfinish=()=>{el.remove();land_()};
 }
 
-// 3. Hoch/Quer: Blatt verformt sich fließend, die Zeichnung behält ihre Proportionen
+// 3. Portrait/landscape: the sheet morphs smoothly, the drawing keeps its proportions
 function morph(){
   commitText();settling?.();
   if(calm.matches){setFormat(!land);persist();return}
   const stage=$('#stage'),w0=cv.offsetWidth,h0=cv.offsetHeight,f0=cv.clientWidth/cv.width,old=copy(cv);
   setFormat(!land);persist();
   const w1=cv.offsetWidth,h1=cv.offsetHeight,f1=cv.clientWidth/cv.width;
-  // beide Blattgrößen übereinander, damit am Rand nichts schlagartig verschwindet
+  // both sheet sizes stacked, so nothing at the edge vanishes abruptly
   const sheet=document.createElement('canvas'),g=sheet.getContext('2d');
   sheet.width=Math.max(old.width,cv.width);sheet.height=Math.max(old.height,cv.height);
   g.drawImage(old,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(cv,0,0);
@@ -547,7 +547,7 @@ function liftText(s,c,fs,from){
 }
 const MOVABLE=['pen','mark','line','arrow','rect','round','ellipse','tri','diamond','text','group'];
 const cutsAfter=o=>ops.slice(ops.indexOf(o)+1).filter(x=>x.t==='erase').map(x=>x.id);
-// Oberstes Objekt unter dem Finger: erst Linien, dann das Innere geschlossener Formen
+// Topmost object under the finger: lines first, then the inside of closed shapes
 function findObject([x,y]){
   ops.forEach(o=>o.id||=uid());
   const dead=gone(),list=ops.filter(o=>MOVABLE.includes(o.t)&&!dead.has(o.id)&&!(o.t==='text'&&!o.s)).reverse();
@@ -590,7 +590,7 @@ function grab(at,known){
       l.drop(()=>{hideId=null;render()});
     }};
   }
-  // Füllungen, die zur Form gehören, wandern mit
+  // Fills that belong to the shape move with it
   const cuts=o.t==='group'?[]:cutsAfter(o),box=boxOf(o);if(!box)return null;
   const dead=gone(),fills=ops.slice(ops.indexOf(o)+1).filter(f=>{
     if(f.t!=='fill'||dead.has(f.id))return false;
@@ -619,7 +619,7 @@ function grab(at,known){
     move(mx,my){dx=Math.round(Math.max(-b.x,Math.min(cv.width-b.x-b.w,mx)));dy=Math.round(Math.max(-b.y,Math.min(cv.height-b.y-b.h,my)));put();under?.move(dx,dy)},
     release(ok){
       under?.stop();
-      // das Ergebnis bleibt bis zum Ende der Bewegung ausgeblendet
+      // the result stays hidden until the motion ends
       if(ok&&(dx||dy)){const id=uid();held=[id];add({t:'group',id,items,rep:items,cuts,dx,dy,p:[[0,0]],w:0})}
       else render();
       const done=()=>{held=[];render()};
@@ -655,7 +655,7 @@ function textAtPoint([x,y]){
     return x>a-16&&x<a+w+16&&y>b-fs*.6-12&&y<b+(lines.length-.4)*fs*1.2+12;
   });
 }
-// Mauszeiger: Hand über allem, was sich greifen lässt; Doppelklick auf Text bearbeitet ihn
+// Pointer: hand cursor over anything grabbable; double-click on text edits it
 let drag=null,hovering=0;
 function hover(e){
   const at=pos(e);cancelAnimationFrame(hovering);
@@ -694,7 +694,7 @@ cv.onpointerdown=e=>{
 };
 cv.onpointermove=e=>{
   if(drag&&e.isPrimary){
-    // erst ab ein paar Pixeln anheben, damit Klick und Doppelklick nichts bewegen
+    // only lift after a few pixels, so click and double-click move nothing
     if(!drag.h&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=4){drag.h=grab(drag.at,drag.hit);if(drag.h)cv.style.cursor='grabbing'}
     if(drag.h){const q=pos(e);drag.h.move(q[0]-drag.at[0],q[1]-drag.at[1])}
     return;
@@ -719,7 +719,7 @@ cv.onpointerup=cv.onpointercancel=e=>{
   if(tap){
     const t=tap;tap=null;clearTimeout(t.timer);
     if(t.h)t.h.release(e.type==='pointerup');
-    else if(e.type==='pointerup'&&!t.moved)openText(t.hit,t.at);   // im pointerup, damit die Handy-Tastatur aufgeht
+    else if(e.type==='pointerup'&&!t.moved)openText(t.hit,t.at);   // in pointerup, so the phone keyboard opens
     return;
   }
   if(holdDraw){const hd=holdDraw;holdDraw=null;clearTimeout(hd.timer);if(hd.h){hd.h.release(e.type==='pointerup');return}}
@@ -735,7 +735,7 @@ $('#txt').onblur=()=>commitText();
 const hold=el=>['pointerdown','mousedown'].forEach(n=>el.addEventListener(n,e=>{if(edit)e.preventDefault()}));
 [$('#tdone'),$('#tdel'),...document.querySelectorAll('.sw[data-c],[data-w]')].forEach(hold);
 $('#tdone').onclick=()=>commitText();
-// Auch das offene Textfeld lässt sich durch langes Drücken verschieben
+// The open text field can also be moved with a long press
 const box=$('#txt');let press2=null;
 box.addEventListener('contextmenu',e=>e.preventDefault());
 $('#stage').addEventListener('contextmenu',e=>e.preventDefault());
@@ -779,8 +779,8 @@ function press(btn){all('#tools button').forEach(b=>b.setAttribute('aria-pressed
 all('#tools button').forEach(b=>b.onclick=()=>{
   commitText();const g=b.dataset.g,open=g&&($('#'+g).hidden||!!$('#'+g).out);closePops(open?70:180);press(b);
   const isText=b.dataset.t==='text';
-  all('[data-w]').forEach((x,i)=>x.textContent=(isText?['Klein','Mittel','Groß']:['Dünn','Mittel','Dick'])[i]);
-  if(isText)status('Tippen zum Schreiben oder Ändern. Lange drücken zum Verschieben.');
+  all('[data-w]').forEach((x,i)=>x.textContent=(isText?['Small','Medium','Large']:['Thin','Medium','Thick'])[i]);
+  if(isText)status('Tap to write or edit. Long press to move.');
   tool=g?{pens:pen,shapes:shape,fills:'fill'}[g]:b.dataset.t;
   cv.style.cursor=tool==='move'?'default':'';
   if(open){stay($('#'+g));$('#'+g).hidden=false;b.setAttribute('aria-expanded',true)}
@@ -830,7 +830,7 @@ try{const c=localStorage.getItem('skizzenblock-farbe');if(/^#[0-9a-f]{6}$/i.test
 function undo(){const o=ops.pop();if(!o)return;if(o.t==='clear'){ops=o.old}redo.push(o);render();persist()}
 function again(){const o=redo.pop();if(!o)return;if(o.t==='clear'){ops=[o]}else ops.push(o);render();persist()}
 $('#undo').onclick=()=>blend(undo);$('#redo').onclick=()=>blend(again);
-// 4. Rückgängig/Wiederholen blenden um. 'lighter' mischt exakt, Unverändertes flackert nicht.
+// 4. Undo/redo crossfade. 'lighter' blends exactly, unchanged parts do not flicker.
 function blend(change){
   settling?.();
   const photo=bg(),size=sheetSize(),old=sheetNow(),W=cv.width,H=cv.height,from=copy(cv);
@@ -845,7 +845,7 @@ function blend(change){
     cx.drawImage(to,0,0);cx.restore();
   });
 }
-// Foto entfernt oder zurückgeholt: das Blatt verformt sich, der alte Inhalt blendet aus, der neue ein
+// Photo removed or restored: the sheet morphs, the old content fades out, the new one in
 function sheetNow(){
   const c=copy(cv),o=bg();if(!o)return c;
   const img=load(o.src),g=c.getContext('2d');g.globalCompositeOperation='destination-over';
@@ -875,7 +875,7 @@ function glide(h0){
   if(h0===h1)return;
   stage.style.overflow='hidden';stage.animate([{height:h0+'px'},{height:h1+'px'}],GLIDE).onfinish=()=>stage.style.overflow='';
 }
-// Feine Partikel: ein Foto schwebt beim Hochladen so ein, beim Leeren (leaving) verweht alles so
+// Fine particles: an uploaded photo drifts in this way; on clear (leaving) everything blows away
 function dust(leaving){
   const box=cv.getBoundingClientRect(),w=box.width-2,h=box.height-2,d=Math.min(devicePixelRatio||1,2,Math.max(1,720/w));
   const W=Math.round(w*d),H=Math.round(h*d),full=document.createElement('canvas'),fg=full.getContext('2d',{willReadFrequently:true});
@@ -885,13 +885,13 @@ function dust(leaving){
   if(ready)fg.drawImage(photo,0,0,W,H);
   fg.drawImage(cv,0,0,W,H);
   const src=new Uint32Array(fg.getImageData(0,0,W,H).data.buffer);
-  // Flugraum über das Blatt hinaus, damit die Partikel außerhalb schweben können
+  // Flight space beyond the sheet, so particles can float outside it
   const L=Math.ceil(20*d),R=Math.ceil(50*d),T=Math.ceil(180*d),OW=L+W+R,OH=T+H;
   const el=document.createElement('canvas');el.className='pixels';el.width=OW;el.height=OH;
   const g=el.getContext('2d'),img=g.createImageData(OW,OH),out=new Uint32Array(img.data.buffer),done=new Uint32Array(OW*OH);
   const p=Math.max(2,Math.round(2.4*d)),parts=[],LIFE=600,spread=leaving?420:520,jitter=leaving?180:300;
   for(let y=0;y<H;y+=p)for(let x=0;x<W;x+=p){
-    // Farbe des kräftigsten Pixels, leere Stellen bekommen kein Partikel
+    // Color of the strongest pixel; empty spots get no particle
     let c=0;
     for(let yy=y;yy<Math.min(H,y+p);yy++)for(let xx=x;xx<Math.min(W,x+p);xx++){const v=src[yy*W+xx];if((v>>>24)>(c>>>24))c=v}
     if(c>>>24)parts.push({x,y,c,wait:x/W*spread+Math.random()*jitter,vx:(Math.random()*70-20)*d,vy:-(50+Math.random()*130)*d});
@@ -950,7 +950,7 @@ function assemble(h0){
     cloud.place(cv.getBoundingClientRect());cloud.paint(k*cloud.total);
   });
 }
-// läuft für sich, damit sich das Blatt danach verformen kann; Antippen der Fläche oder ↶ beendet es
+// runs on its own so the sheet can morph afterwards; tapping the canvas or ↶ ends it
 let leaving_=null;
 function disperse(){
   leaving_?.();
@@ -972,8 +972,8 @@ addEventListener('keydown',()=>leaving_?.(),true);
 $('#clear').onclick=()=>{if(ops.some(o=>o.t!=='clear')){
   settling?.();const photo=bg(),size=sheetSize();
   disperse();
-  ops=[{t:'clear',old:ops,p:[[0,0]],w:0}];redo=[];render();persist();status('Geleert. Mit ↶ holst du es zurück.');
-  if(photo)reshape(size,null,650);   // erst verwehen, dann gleitet das Blatt zurück ins Format
+  ops=[{t:'clear',old:ops,p:[[0,0]],w:0}];redo=[];render();persist();status('Cleared. Tap ↶ to bring it back.');
+  if(photo)reshape(size,null,650);   // blow away first, then the sheet glides back to its format
 }};
 $('#grid').onclick=e=>{const on=$('#stage').classList.toggle('grid');e.target.setAttribute('aria-pressed',on)};
 $('#format').onclick=morph;
@@ -991,12 +991,12 @@ async function png(){
   const photo=bg()&&load(bg().src);if(photo)await photo.decode();
   const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;
   const g=o.getContext('2d');g.fillStyle=PAPER;g.fillRect(0,0,o.width,o.height);if(photo)g.drawImage(photo,0,0,o.width,o.height);g.drawImage(cv,0,0);
-  return new Promise((ok,no)=>o.toBlob(b=>b?ok(b):no(new Error('kein Bild')),'image/png'));
+  return new Promise((ok,no)=>o.toBlob(b=>b?ok(b):no(new Error('no image')),'image/png'));
 }
 $('#copy').onclick=async()=>{
-  if(!visible())return status('Zeichne zuerst etwas.');
-  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);status('Kopiert. Im Chat einfügen.')}
-  catch(e){status('Kopieren geht hier nicht. Nimm „Für Claude speichern“ oder „PNG laden“.')}
+  if(!visible())return status('Draw something first.');
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);status('Copied. Paste it into the chat.')}
+  catch(e){status('Copying does not work here. Use “Save for Claude” or “Download PNG”.')}
 };
 
 let db=null,assets=null,user=null,scope='me';
@@ -1004,7 +1004,7 @@ const snaps={},col=()=>scope==='team'?'teamskizzen':'skizzen';
 function setScope(s){scope=s;$('#sme').setAttribute('aria-pressed',s==='me');$('#steam').setAttribute('aria-pressed',s==='team');
   if(snaps[col()])show(snaps[col()]);else{$('#list').textContent='';$('#empty').hidden=false}}
 $('#sme').onclick=()=>setScope('me');$('#steam').onclick=()=>setScope('team');
-// Eigenes Symbol für die installierte Desktop-App: dasselbe Logo wie im Seitenkopf
+// Own icon for the installed desktop app: the same logo as in the page header
 function appIcon(){
   const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=256;
   g.scale(256/516,256/516);g.translate(-354,-57);
@@ -1017,22 +1017,22 @@ function appIcon(){
 }
 window.claude?.use('desktop').then(d=>d?.app?.dock.setIcon(appIcon())).catch(()=>{});
 (async()=>{
-  if(!window.claude){status('Speichern ist in dieser Ansicht nicht verfügbar.');return}
+  if(!window.claude){status('Saving is not available in this view.');return}
   claude.use('downloads').then(d=>{if(!d)return;$('#dl').hidden=false;$('#dl').onclick=async()=>{
-    if(!visible())return status('Zeichne zuerst etwas.');
-    try{await d.save({filename:'skizze.png',data:await png()})}catch(e){status('Download abgebrochen.')}}});
+    if(!visible())return status('Draw something first.');
+    try{await d.save({filename:'sketch.png',data:await png()})}catch(e){status('Download cancelled.')}}});
   [db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);
-  if(!db||!assets){status('Speichern ist in dieser Ansicht nicht verfügbar.');return}
+  if(!db||!assets){status('Saving is not available in this view.');return}
   $('#save').disabled=false;
   user=await claude.use('user');
-  // Wer nicht Owner ist, kann die private Liste nicht lesen und sieht nur den Team-Bereich.
+  // Anyone who is not the owner cannot read the private list and only sees the team area.
   for(const c of ['skizzen','teamskizzen'])db.collection(c).orderBy('nr','desc').limit(30).onSnapshot(s=>{snaps[c]=s;if(c===col())show(s)},()=>{
-    if(c==='skizzen'){$('#scope').hidden=true;setScope('team')}else status('Team-Liste konnte nicht geladen werden.')});
+    if(c==='skizzen'){$('#scope').hidden=true;setScope('team')}else status('The team list could not be loaded.')});
 })();
 
 $('#save').onclick=async()=>{
-  if(!visible())return status('Zeichne zuerst etwas.');
-  $('#save').disabled=true;status('Speichere …');
+  if(!visible())return status('Draw something first.');
+  $('#save').disabled=true;status('Saving …');
   try{
     const shot=await png(),a=await assets.upload(shot),nr=Date.now(),url=URL.createObjectURL(shot);
     fresh.set(a.id,url);arriving='s'+nr;
@@ -1040,8 +1040,8 @@ $('#save').onclick=async()=>{
     const by=scope==='team'&&user?{by:await user.id()}:{};
     await db.doc(col()+'/s'+nr).set({...by,nr,assetId:a.id,notiz:$('#note').value.trim(),quer:land,striche:strich.length<150000?strich:''});
     fly(url,'s'+nr);
-    status('Gespeichert. Schreib im Chat: „Schau dir meine neueste Skizze an“.');
-  }catch(e){arriving=null;status('Speichern fehlgeschlagen. Bitte nochmal versuchen.')}
+    status('Saved. Tell Claude in the chat: “Look at my latest sketch”.');
+  }catch(e){arriving=null;status('Saving failed. Please try again.')}
   $('#save').disabled=false;
 };
 
@@ -1050,32 +1050,32 @@ function show(snap){
   for(const d of snap.docs){
     const x=d.data(),li=document.createElement('li'),img=document.createElement('img'),p=document.createElement('p'),open=document.createElement('button'),del=document.createElement('button');
     li.dataset.id=d.id;if(d.id===arriving)li.className='arriving';
-    img.src=fresh.get(x.assetId)||'/_blob/'+encodeURIComponent(x.assetId);img.alt='Skizze';
-    p.textContent=new Date(x.nr).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+(x.notiz?' · '+x.notiz:'');
-    open.textContent='Öffnen';
+    img.src=fresh.get(x.assetId)||'/_blob/'+encodeURIComponent(x.assetId);img.alt='Sketch';
+    p.textContent=new Date(x.nr).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})+(x.notiz?' · '+x.notiz:'');
+    open.textContent='Open';
     open.onclick=async()=>{try{
       const neu=x.striche?JSON.parse(x.striche):null;
       commitText();ops=[{t:'clear',old:ops,p:[[0,0]],w:0},...(neu||[])];redo=[];land=!!x.quer;$('#note').value=x.notiz||'';render();persist();
       if(!neu)await addImage(img.src);
-      scrollTo({top:0})}catch(e){status('Skizze konnte nicht geöffnet werden.')}};
-    del.textContent='Löschen';
+      scrollTo({top:0})}catch(e){status('The sketch could not be opened.')}};
+    del.textContent='Delete';
     del.onclick=async()=>{
-      if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Sicher?';setTimeout(()=>{del.dataset.sure='';del.textContent='Löschen'},3000);return}
-      try{await db.doc(c+'/'+d.id).delete();await assets.delete(x.assetId)}catch(e){status('Löschen fehlgeschlagen.')}
+      if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Sure?';setTimeout(()=>{del.dataset.sure='';del.textContent='Delete'},3000);return}
+      try{await db.doc(c+'/'+d.id).delete();await assets.delete(x.assetId)}catch(e){status('Deleting failed.')}
     };
-    // Markierte Skizzen überträgt Claude im Chat nach Relay Workflow (eigene Datenbanken, kein direkter Weg).
+    // Claude moves marked sketches to Relay Workflow in the chat (separate databases, no direct path).
     const mk=document.createElement('div');mk.className='mk';
     for(const[z,label]of[['todo','→ To-do'],['prompt','→ Prompt']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',x.ziel===z);
-      b.onclick=()=>db.doc(c+'/'+d.id).update({ziel:x.ziel===z?'':z}).then(()=>{if(x.ziel!==z)status('Markiert. Schreib im Chat: „Übertrag meine markierten Skizzen“.')}).catch(()=>status('Markieren fehlgeschlagen.'));mk.append(b)}
+      b.onclick=()=>db.doc(c+'/'+d.id).update({ziel:x.ziel===z?'':z}).then(()=>{if(x.ziel!==z)status('Marked. Tell Claude in the chat: “Move my marked sketches to Relay Workflow”.')}).catch(()=>status('Marking failed.'));mk.append(b)}
     li.append(img,p,open,' ',del);if(c==='skizzen')li.append(mk);ul.append(li);
   }
 }
 
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){ops=s.ops||[];$('#note').value=s.note||'';land=!!s.land}}catch(e){}
 setFormat(land);
-// nach den onclick-Zuweisungen: offener Text übernimmt Farbe und Größe
+// after the onclick handlers: open text takes over color and size
 all('.sw[data-c],[data-w],#own').forEach(b=>b.addEventListener('click',()=>{if(edit){edit.c=color;edit.fs=SIZES[width];place()}}));
-// PC: Menüs rechts neben der Taste, Tastenkürzel, Bild per Ziehen oder Einfügen
+// Desktop: menus next to the button, keyboard shortcuts, images by drag or paste
 const wide=matchMedia('(min-width:900px)');
 all('[data-g]').forEach(b=>b.addEventListener('click',()=>{
   const m=$('#'+b.dataset.g);
@@ -1091,18 +1091,18 @@ addEventListener('keydown',e=>{
   if(q.startsWith('[data-p')||q.startsWith('[data-s')){$('[data-g='+g+']').click();$(q).click()}else $(q).click();
   closePops();
 });
-// Leiste passt sich an, wenn das Fenster zwischen schmal und breit wechselt
+// Toolbar adapts when the window switches between narrow and wide
 const mark=()=>press($('#tools button[aria-pressed=true]'));
 wide.addEventListener('change',()=>{if(!wide.matches&&tool==='move')$('[data-g=pens]').click(),closePops();mark()});
 mark();
 if(matchMedia('(pointer:fine)').matches){
-  const names={move:'Mauszeiger: verschieben (V)',pens:'Stift (P), Marker (M)',shapes:'Rechteck (R), Ellipse (O)',fills:'Füllen (F)',line:'Linie (L)',arrow:'Pfeil (A)',text:'Text (T)',erase:'Radierer (E)'};
+  const names={move:'Pointer: move (V)',pens:'Pen (P), Marker (M)',shapes:'Rectangle (R), Ellipse (O)',fills:'Fill (F)',line:'Line (L)',arrow:'Arrow (A)',text:'Text (T)',erase:'Eraser (E)'};
   all('#tools button').forEach(b=>b.title=names[b.dataset.g||b.dataset.t]);
 }
 async function useFile(f){
   if(!f||!f.type.startsWith('image/'))return;
   commitText();const url=URL.createObjectURL(f);
-  try{await addImage(url);status('Bild eingefügt. Du kannst darauf zeichnen.')}catch(x){status('Dieses Bild konnte nicht geöffnet werden.')}
+  try{await addImage(url);status('Image added. You can draw on it.')}catch(x){status('This image could not be opened.')}
   URL.revokeObjectURL(url);
 }
 addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();document.body.classList.add('drop')}});

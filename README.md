@@ -1,63 +1,60 @@
 <p align="center">
-  <img src="apps/workflow/thumb.png" width="420" alt="Relay-Logo">
+  <img src="apps/workflow/thumb.png" width="420" alt="Relay logo">
 </p>
 
 <h1 align="center">Relay</h1>
-<p align="center"><b>Kleine, ruhige Apps, gebaut für Claude Artifacts.</b><br>
-<i>Small, calm apps built for Claude Artifacts.</i></p>
+<p align="center"><b>Small, calm apps built for Claude Artifacts.</b></p>
 
 ---
 
-Relay ist ein Ökosystem aus Einzel-Apps fürs Handy und den PC. Jede App ist **eine einzige HTML-Datei** und läuft als [Claude Artifact](https://claude.ai): Speichern, Teilen und Team-Bereiche kommen von der Artifact-Plattform, deine Daten bleiben in deinem eigenen Claude-Konto.
-
-> **English:** Relay is a set of single-file apps that run as Claude Artifacts. Install any app by pasting its install prompt into Claude. The apps' UI is German for now.
+Relay is an ecosystem of single-purpose apps for phone and desktop. Every app is **one HTML file** that runs as a [Claude Artifact](https://claude.ai): storage, sharing and team spaces come from the artifact platform, and your data stays in your own Claude account.
 
 ## Apps
 
-| | App | Was sie kann |
+| | App | What it does |
 |---|---|---|
-| <img src="apps/workflow/thumb.png" width="120"> | **[Relay Workflow](apps/workflow)** | Notizen nach Kategorie, To-dos mit Fälligkeit, Pre-Prompts zum Kopieren, privat und im Team |
-| <img src="apps/sketch/thumb.png" width="120"> | **[Relay Sketch](apps/sketch)** | Grob zeichnen mit Stift, Formen, Pfeilen, Text und Füllen, Fotos bemalen, Skizzen für Claude speichern |
+| <img src="apps/workflow/thumb.png" width="120"> | **[Relay Workflow](apps/workflow)** | Notes by category, to-dos with due dates, pre-prompts to copy, private and team spaces |
+| <img src="apps/sketch/thumb.png" width="120"> | **[Relay Sketch](apps/sketch)** | Rough sketches with pen, shapes, arrows, text and fill, draw on photos, save sketches for Claude |
 
-## Installieren
+## Install
 
-**Am einfachsten:** über den [Relay Launcher](https://alexanderkoprowskiclaude-eng.github.io/relay/) bei einer App auf „Installieren“ tippen, den kopierten Prompt in einen neuen Claude-Chat einfügen, fertig.
+**Easiest:** open the [Relay Launcher](https://alexanderkoprowskiclaude-eng.github.io/relay/), tap **Install** on an app, paste the copied prompt into a new Claude chat. Done.
 
-**Von Hand:** diesen Prompt in Claude senden und `sketch` durch den Ordnernamen der App ersetzen:
+**By hand:** send this prompt to Claude and replace `sketch` with the app's folder name:
 
 ```text
-Installiere die Relay-App aus https://github.com/alexanderkoprowskiclaude-eng/relay/tree/main/apps/sketch als neues Artifact:
-Veröffentliche index.html und thumb.png aus diesem Ordner, Titel und Icon stehen in relay.json.
-Deklariere danach genau die Fähigkeiten aus dem Feld „capabilities“ in relay.json. Ändere den Code nicht.
+Install the Relay app from https://github.com/alexanderkoprowskiclaude-eng/relay/tree/main/apps/sketch as a new artifact:
+Publish index.html and thumb.png from that folder; the title and icon are in relay.json.
+Then declare exactly the capabilities from the "capabilities" field in relay.json. Do not change the code.
 ```
 
-Claude braucht dafür Zugriff auf das Web. Ohne den: `index.html` herunterladen, im Chat anhängen und sagen „Veröffentliche das als Artifact“.
+Claude needs web access for this. Without it: download `index.html`, attach it in the chat and say "Publish this as an artifact".
 
-> Die Apps laufen nur als Claude Artifact. Öffnest du `index.html` direkt im Browser, fehlen Speicher und Team-Funktionen.
+> You need a Claude account. The apps only run as Claude Artifacts: if you open `index.html` directly in a browser, storage and team features are missing.
 
-## Aufbau
+## Repository layout
 
 ```
 index.html                Launcher (GitHub Pages)
-apps.json                 Liste der Apps für den Launcher
-apps/<app>/index.html     die App selbst
-apps/<app>/thumb.png      Vorschaubild
-apps/<app>/relay.json     Name, Beschreibung und Fähigkeiten (Datenbank-Regeln usw.)
-skills/relay-style/       Claude-Skill mit dem Relay-Look
+apps.json                 App list for the launcher
+apps/<app>/index.html     The app itself
+apps/<app>/thumb.png      Preview image (1200×630)
+apps/<app>/relay.json     Name, description and capabilities (database rules etc.)
+skills/relay-style/       Claude skill with the Relay look
 ```
 
-## Eigene Relay-App bauen
+## Build your own Relay app
 
-1. Den Skill [`skills/relay-style`](skills/relay-style/SKILL.md) in Claude laden (Claude Code: nach `~/.claude/skills/` kopieren).
-2. Claude bitten: „Bau mir eine App im Relay-Stil, die …“.
-3. Einen Ordner `apps/<name>/` mit `index.html`, `thumb.png` (1200×630) und `relay.json` anlegen und den Namen in `apps.json` eintragen. Der Launcher zeigt die App dann automatisch.
+1. Load the [`skills/relay-style`](skills/relay-style/SKILL.md) skill in Claude (Claude Code: copy it to `~/.claude/skills/`).
+2. Ask Claude: "Build me an app in the Relay style that …".
+3. Add a folder `apps/<name>/` with `index.html`, `thumb.png` and `relay.json`, and add the name to `apps.json`. The launcher picks it up automatically.
 
-Pull Requests mit neuen Apps sind willkommen.
+Pull requests with new apps are welcome.
 
-## Hinweis
+## Notice
 
-Relay ist ein Community-Projekt und steht in keiner Verbindung zu Anthropic. „Claude“ ist eine Marke von Anthropic.
+Relay is a community project and is not affiliated with Anthropic. "Claude" is a trademark of Anthropic.
 
-## Lizenz
+## License
 
 [MIT](LICENSE)

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay Workflow</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay Workflow</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* Layout: eine schmale Spalte, Eingabekarte oben, Notizen nach Kategorie */
+/* Layout: one narrow column, input card on top, notes grouped by category */
 :root{color-scheme:light dark;--ok:#5f8f55;--soon:#b9802d;--bg:#f5f4ed;--card:#faf9f5;--fg:#141413;--mut:#6b6862;--line:#e3e0d5;--acc:#C5623F;--on:#fff;--warn:#c0392b;--shadow:#1414131f;--toast:#ebe8dd}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ok:#7fc08f;--soon:#e8a94d;--bg:#262624;--card:#30302e;--fg:#ece8de;--mut:#a8a296;--line:#3e3d39;--acc:#d97757;--warn:#f08a80;--shadow:#0009;--toast:#3a3936}}
 :root[data-theme=dark]{color-scheme:dark;--ok:#7fc08f;--soon:#e8a94d;--bg:#262624;--card:#30302e;--fg:#ece8de;--mut:#a8a296;--line:#3e3d39;--acc:#d97757;--warn:#f08a80;--shadow:#0009;--toast:#3a3936}
@@ -98,21 +98,21 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}#askt{color:var(--mu
 .cal .calfoot .go{background:var(--acc);border-color:var(--acc);color:#fff}
 dialog{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 </style></head><body><main>
-<h1>Relay Workflow<button id="theme" type="button" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></h1>
+<h1>Relay Workflow<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></h1>
 <p id="count">&nbsp;</p>
-<div class="scope" id="scope"><button id="sme" type="button" aria-pressed="true">Privat</button><button id="steam" type="button" aria-pressed="false">Team</button></div>
-<div class="tabs" role="tablist"><button id="tn" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Notizen</button><button id="tt" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg>To-do</button><button id="tp" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Pre-Prompts</button></div>
-<div class="bar" id="pc" hidden><button id="install" hidden>Als App installieren</button></div>
+<div class="scope" id="scope"><button id="sme" type="button" aria-pressed="true">Private</button><button id="steam" type="button" aria-pressed="false">Team</button></div>
+<div class="tabs" role="tablist"><button id="tn" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Notes</button><button id="tt" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg>To-do</button><button id="tp" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Pre-Prompts</button></div>
+<div class="bar" id="pc" hidden><button id="install" hidden>Install as app</button></div>
 <p id="info" role="status"></p>
-<form id="f"><textarea id="text" aria-label="Text" rows="2" required></textarea><textarea id="more" rows="2" placeholder="Details (optional)" aria-label="Details"></textarea><input id="cat" placeholder="Kategorie" aria-label="Kategorie"><input id="due" type="hidden" aria-label="Fällig am"><button id="add"></button></form>
-<p id="status">Lädt …</p><div id="list"></div>
+<form id="f"><textarea id="text" aria-label="Text" rows="2" required></textarea><textarea id="more" rows="2" placeholder="Details (optional)" aria-label="Details"></textarea><input id="cat" placeholder="Category" aria-label="Category"><input id="due" type="hidden" aria-label="Due"><button id="add"></button></form>
+<p id="status">Loading …</p><div id="list"></div>
 </main>
-<dialog id="ask" aria-labelledby="askh"><h2 id="askh">Willst du das wirklich löschen?</h2><p id="askt"></p><div class="row"><button id="no" type="button">Abbrechen</button><button id="yes" type="button">Löschen</button></div></dialog>
-<dialog id="edit" aria-labelledby="edith"><h2 id="edith" tabindex="-1" autofocus>Bearbeiten</h2><form id="ef"><textarea id="etext" aria-label="Text" required></textarea><textarea id="einfo" rows="4" placeholder="Details" aria-label="Details"></textarea><input id="ecat" placeholder="Kategorie" aria-label="Kategorie"><input id="edue" type="hidden" aria-label="Fällig am"><div class="row"><button id="ecancel" type="button">Abbrechen</button><button id="esave">Speichern</button></div></form></dialog>
-<div id="toast" role="status" hidden><span>Gelöscht</span><button id="undo" type="button">Rückgängig</button></div>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh">Delete this for good?</h2><p id="askt"></p><div class="row"><button id="no" type="button">Cancel</button><button id="yes" type="button">Delete</button></div></dialog>
+<dialog id="edit" aria-labelledby="edith"><h2 id="edith" tabindex="-1" autofocus>Edit</h2><form id="ef"><textarea id="etext" aria-label="Text" required></textarea><textarea id="einfo" rows="4" placeholder="Details" aria-label="Details"></textarea><input id="ecat" placeholder="Category" aria-label="Category"><input id="edue" type="hidden" aria-label="Due"><div class="row"><button id="ecancel" type="button">Cancel</button><button id="esave">Save</button></div></form></dialog>
+<div id="toast" role="status" hidden><span>Deleted</span><button id="undo" type="button">Undo</button></div>
 <script>
 const $=id=>document.getElementById(id);
-// Hell/Dunkel: ohne gespeicherte Wahl gilt die System-Einstellung.
+// Light/dark: without a saved choice, the system setting applies.
 const setTheme=t=>{const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme};
 try{setTheme(localStorage.getItem('relay-theme'))}catch(e){}
 $('theme').onclick=()=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(e){}};
@@ -122,10 +122,10 @@ let tab='notes',db=null,scope='me',user=null,denied=false;const names={};
 const colOf=()=>(scope==='team'?'team':'')+(tab==='prompts'?'prompts':'notes');
 const order=['notes','todo','prompts'];
 const say=m=>$('status').textContent=m;
-const fail=()=>say('Speichern fehlgeschlagen. Bitte noch einmal versuchen.');
+const fail=()=>say('Saving failed. Please try again.');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let lastTab='',lastState='',lastCount='';
-// Ohne dir: von links nach rechts. dir 1: neu von oben, dir -1: neu von unten.
+// Without dir: left to right. dir 1: new text from above, dir -1: from below.
 function swap(node,old,text,dir){
  const move=v=>dir?`translateY(${v*dir}%)`:`translateX(${v}%)`;
  node.textContent=text;if(calm.matches||old===text)return;
@@ -135,14 +135,14 @@ function swap(node,old,text,dir){
  prev.animate([{transform:move(0),opacity:1},{transform:move(100),opacity:0}],o);
  next.animate([{transform:move(-100),opacity:0},{transform:move(0),opacity:1}],o).onfinish=()=>{node.classList.remove('swap');node.textContent=text}}
 const seen=new Set(),opened=new Set();let ready=false;
-// Fälligkeit: später als 24 h grün, innerhalb 24 h orange, überfällig rot.
+// Due state: more than 24 h away green, within 24 h orange, overdue red.
 function urgency(due){const ms=new Date(due)-Date.now();return ms<0?'late':ms<864e5?'u-soon':'u-ok'}
 setInterval(()=>document.querySelectorAll('.n[data-due]').forEach(r=>{if(r.classList.contains('done'))return;
  r.classList.remove('late','u-soon','u-ok');r.classList.add(urgency(r.dataset.due))}),30000);
 function appear(node,x,y){if(!calm.matches)node.animate([{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.3,.7,.2,1)'})}
 function switchTab(next){if(tab===next)return;const x=order.indexOf(next)>order.indexOf(tab)?14:-14;tab=next;mode();render();
  ['count','f','status','list'].forEach(id=>appear($(id),x,0))}
-// Wischen nach links zeigt Stift und Papierkorb, langes Drücken fragt direkt nach dem Löschen.
+// Swiping left shows edit and delete; a long press asks to delete right away.
 const svg=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 let openRow=null;
 const WIDTH=128;
@@ -152,7 +152,7 @@ function glide(row,on){row.classList.toggle('dragging',on)}
 function slide(row,on){if(on&&openRow&&openRow!==row)slide(openRow,false);
  const span=row.querySelector('.front>span');
  span.style.cssText='';row.classList.remove('swiped');
- // Höhe vorher messen: die Box bleibt gleich, nur die Schrift wird kleiner.
+ // Measure the height first: the box stays the same, only the text shrinks.
  const h=span.offsetHeight;
  row.classList.toggle('swiped',on);
  if(on){span.style.cssText=`display:flex;flex-direction:column;justify-content:center;overflow:hidden;height:${h+12}px;margin:-6px 0;line-height:1.2`;
@@ -161,7 +161,7 @@ function slide(row,on){if(on&&openRow&&openRow!==row)slide(openRow,false);
   if(span.scrollHeight>h+12)span.style.justifyContent='flex-start'}place(row,on?1:0);openRow=on?row:null}
 function swipeable(row,col,n){
  const front=el('div','front'),side=el('div','side');front.append(...row.childNodes);row.append(side,front);
- for(const[cls,label,path,run]of[['pen','Bearbeiten','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',()=>openEdit(col,n)],['bin','Löschen','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',()=>askDelete(col,n)]]){
+ for(const[cls,label,path,run]of[['pen','Edit','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',()=>openEdit(col,n)],['bin','Delete','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',()=>askDelete(col,n)]]){
   const b=el('button',cls);b.type='button';b.ariaLabel=label;b.innerHTML=svg(path);b.onclick=()=>{slide(row,false);run()};side.append(b)}
  let x0,y0,base,dx=0,drag=false,timer,swallow=false,id=null,touch=false;
  front.onpointerdown=e=>{swallow=false;touch=e.pointerType!=='mouse';
@@ -179,8 +179,8 @@ function swipeable(row,col,n){
  front.oncontextmenu=e=>{e.preventDefault();if(!touch)slide(row,!row.classList.contains('swiped'))};
  front.onkeydown=e=>{if(e.key==='Delete')askDelete(col,n);if(e.key==='F2')openEdit(col,n)};
 }
-// Eigene Datum- und Uhrzeitauswahl im Stil der Seite; das versteckte Feld bleibt Wertspeicher.
-const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+// Custom date and time picker in the page style; the hidden input keeps the value.
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dts=[];
 function closeDt(except){dts.forEach(d=>{if(d!==except)d.close()})}
 addEventListener('click',e=>{if(!e.composedPath().some(n=>n.classList?.contains('dt')))closeDt()});
@@ -189,23 +189,23 @@ function datePicker(input){
  const vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
  const wrap=el('div','dt'),btn=el('button','pickbtn'),label=el('span'),ico=el('span','ico'),menu=el('div','cal'),api={close};
  const pad=n=>String(n).padStart(2,'0');let view=new Date();
- btn.type='button';btn.setAttribute('aria-expanded',false);btn.setAttribute('aria-label',input.getAttribute('aria-label')||'Fällig am');
+ btn.type='button';btn.setAttribute('aria-expanded',false);btn.setAttribute('aria-label',input.getAttribute('aria-label')||'Due date');
  ico.innerHTML=svg('M5 6h14v14H5zM5 10h14M9 3v4M15 3v4');menu.hidden=true;
  btn.append(label,ico);input.after(wrap);wrap.append(btn,menu);dts.push(api);
  const read=()=>vd.get.call(input);
  const parse=()=>{const v=read();if(!v)return null;const[d,t='09:00']=v.split('T'),[y,mo,da]=d.split('-').map(Number),[hh,mm]=t.split(':').map(Number);return{y,mo:mo-1,da,hh,mm}};
  const put=v=>{vd.set.call(input,v);refresh()};
  const store=(y,mo,da,hh,mm)=>put(`${y}-${pad(mo+1)}-${pad(da)}T${pad(hh)}:${pad(mm)}`);
- function refresh(){const p=parse();label.textContent=p?new Date(p.y,p.mo,p.da,p.hh,p.mm).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'Fällig am';btn.classList.toggle('empty',!p);if(!menu.hidden)draw()}
+ function refresh(){const p=parse();label.textContent=p?new Date(p.y,p.mo,p.da,p.hh,p.mm).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Due date';btn.classList.toggle('empty',!p);if(!menu.hidden)draw()}
  function close(){menu.hidden=true;wrap.classList.remove('open');btn.setAttribute('aria-expanded',false)}
  function draw(){
   const p=parse(),now=new Date(),vy=view.getFullYear(),vm=view.getMonth();menu.textContent='';
   const head=el('div','calhead'),prev=el('button','','‹'),next=el('button','','›');
-  prev.type=next.type='button';prev.ariaLabel='Voriger Monat';next.ariaLabel='Nächster Monat';
+  prev.type=next.type='button';prev.ariaLabel='Previous month';next.ariaLabel='Next month';
   prev.onclick=()=>{view=new Date(vy,vm-1,1);draw()};next.onclick=()=>{view=new Date(vy,vm+1,1);draw()};
   head.append(prev,el('strong','',MONTHS[vm]+' '+vy),next);
   const grid=el('div','calgrid');
-  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(d=>grid.append(el('span','wd',d)));
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d=>grid.append(el('span','wd',d)));
   for(let i=(new Date(vy,vm,1).getDay()+6)%7;i>0;i--)grid.append(el('span'));
   for(let d=1,n=new Date(vy,vm+1,0).getDate();d<=n;d++){
    const b=el('button','day',String(d));b.type='button';
@@ -213,7 +213,7 @@ function datePicker(input){
    if(now.getFullYear()===vy&&now.getMonth()===vm&&now.getDate()===d)b.classList.add('today');
    b.onclick=()=>store(vy,vm,d,p?p.hh:9,p?p.mm:0);grid.append(b)}
   const at=p||{y:now.getFullYear(),mo:now.getMonth(),da:now.getDate(),hh:9,mm:0};
-  // Zwei senkrechte Scroll-Räder; nach dem Anhalten rastet der Wert ein und wird gespeichert.
+  // Two vertical scroll wheels; when scrolling stops, the value snaps and is saved.
   const wheel=(name,vals,cur,set)=>{const col=el('div','wheel');col.setAttribute('role','listbox');col.ariaLabel=name;col.dataset.i=vals.indexOf(cur);
    vals.forEach((v,i)=>{const b=el('button','',pad(v));b.type='button';b.onclick=()=>col.scrollTo({top:i*44,behavior:'smooth'});col.append(b)});
    let timer;col.onscroll=()=>{clearTimeout(timer);timer=setTimeout(()=>{const v=vals[Math.max(0,Math.min(vals.length-1,Math.round(col.scrollTop/44)))];if(v!==cur)set(v)},140)};return col};
@@ -221,11 +221,11 @@ function datePicker(input){
 
 
   const time=el('div','caltime');
-  time.append(wheel('Stunde',hours,at.hh,v=>store(at.y,at.mo,at.da,v,at.mm)),el('strong','',':'),wheel('Minute',mins,at.mm,v=>store(at.y,at.mo,at.da,at.hh,v)));
+  time.append(wheel('Hour',hours,at.hh,v=>store(at.y,at.mo,at.da,v,at.mm)),el('strong','',':'),wheel('Minute',mins,at.mm,v=>store(at.y,at.mo,at.da,at.hh,v)));
   const foot=el('div','calfoot');
-  for(const[name,days]of[['Heute',0],['Morgen',1]]){const b=el('button','',name);b.type='button';
+  for(const[name,days]of[['Today',0],['Tomorrow',1]]){const b=el('button','',name);b.type='button';
    b.onclick=()=>{const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+days);view=new Date(t.getFullYear(),t.getMonth(),1);store(t.getFullYear(),t.getMonth(),t.getDate(),at.hh,at.mm)};foot.append(b)}
-  const clear=el('button','','Löschen'),done=el('button','go','Fertig');clear.type=done.type='button';
+  const clear=el('button','','Clear'),done=el('button','go','Done');clear.type=done.type='button';
   clear.onclick=()=>{put('');close()};done.onclick=close;foot.append(clear,done);
   menu.append(head,grid,time,foot);time.querySelectorAll('.wheel').forEach(w=>w.scrollTop=w.dataset.i*44)}
  btn.onclick=()=>{if(!menu.hidden){close();return}
@@ -259,28 +259,28 @@ function mode(){const p=tab==='prompts';
  document.querySelector('.tabs').classList.toggle('p',p);document.querySelector('.tabs').classList.toggle('t',t);$('tt').setAttribute('aria-selected',t);
  $('tn').setAttribute('aria-selected',tab==='notes');$('tp').setAttribute('aria-selected',p);
  $('cat').hidden=tab!=='notes';$('due').hidden=p;$('text').rows=p?5:1;$('more').hidden=p;
- $('text').placeholder=p?'Prompt für später vorschreiben':t?'Was ist zu tun?':'Was möchtest du dir merken?';
- if(scope==='team'&&tab==='notes')$('text').placeholder='Idee fürs Team festhalten';
- $('add').textContent=p?'Pre-Prompt speichern':t?'To-do hinzufügen':'Notiz hinzufügen'}
+ $('text').placeholder=p?'Draft a prompt for later':t?'What needs doing?':'What do you want to remember?';
+ if(scope==='team'&&tab==='notes')$('text').placeholder='Capture an idea for the team';
+ $('add').textContent=p?'Save pre-prompt':t?'Add to-do':'Add note'}
 function setScope(s){if(scope===s)return;scope=s;$('sme').setAttribute('aria-pressed',s==='me');$('steam').setAttribute('aria-pressed',s==='team');
  mode();render();['count','f','status','list'].forEach(id=>appear($(id),0,6))}
-// Namen der Autoren nur zur Anzeige auflösen, gespeichert wird nur die ID.
+// Resolve author names for display only; only the ID is stored.
 async function resolveNames(){if(!user)return;
  const ids=[...new Set([...(data.teamnotes||[]),...(data.teamprompts||[])].map(n=>n.by).filter(b=>typeof b==='string'&&!(b in names)))];if(!ids.length)return;
- try{const ps=await user.profiles(ids);ids.forEach(id=>names[id]=ps?.[id]?.name||'Jemand');render()}catch{}}
+ try{const ps=await user.profiles(ids);ids.forEach(id=>names[id]=ps?.[id]?.name||'Someone');render()}catch{}}
 function render(){
  if(Object.values(data).some(v=>!v))return;
  const team=scope==='team';
  const p=tab==='prompts',t=tab==='todo',col=colOf();
  const items=data[col].filter(n=>!t||n.todo).sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')||a.id.localeCompare(b.id));
  const open=items.filter(n=>!n.done).length;
- const countText=open+(t?' offene To-dos':p?' wartende Prompts':' offene Notizen');
- say(items.length?'':p?'Noch keine Pre-Prompts.':t?'Noch keine To-dos.':'Noch keine Notizen.');
- // Unveränderte Daten nicht neu zeichnen, sonst bricht eine laufende Bewegung ab.
+ const countText=open+(t?' open to-dos':p?' waiting prompts':' open notes');
+ say(items.length?'':p?'No pre-prompts yet.':t?'No to-dos yet.':'No notes yet.');
+ // Do not redraw unchanged data, or a running animation is cut off.
  const state=JSON.stringify([scope,tab,data,names]);if(state===lastState)return;lastState=state;
  const list=$('list'),before=new Map(),same=lastTab===col;
  const oldHeads=same?[...list.querySelectorAll('h2')].map(h=>h.firstChild?.textContent||''):[];
- // Oben bewegt sich nur die Zahl.
+ // At the top, only the number moves.
  const cut=countText.indexOf(' '),num=el('span','num');
  $('count').textContent='';$('count').append(num,countText.slice(cut));
  swap(num,same?lastCount:countText.slice(0,cut),countText.slice(0,cut),open>Number(lastCount)?1:-1);
@@ -288,37 +288,37 @@ function render(){
  if(lastTab===col)list.querySelectorAll('.n').forEach(r=>before.set(r.dataset.key,r.getBoundingClientRect().top));
  lastTab=col;list.textContent='';
  const groups=new Map();
- items.forEach(n=>{const g=n.done?(p?'Benutzt':'Erledigt'):t?'Offen':p?'Wartend':(n.cat||'Allgemein');if(!groups.has(g))groups.set(g,[]);groups.get(g).push(n)});
+ items.forEach(n=>{const g=n.done?(p?'Used':'Done'):t?'Open':p?'Waiting':(n.cat||'General');if(!groups.has(g))groups.set(g,[]);groups.get(g).push(n)});
  for(const[g,ns]of groups){
   const box=el('div','group');list.append(el('h2','',g),box);
   ns.forEach(n=>{
    const ref=db.doc(col+'/'+n.id);
    const u=!n.done&&n.due?urgency(n.due):'',late=u==='late';
    const row=el('div','n'+(n.done?' done':u?' '+u:''));if(n.due)row.dataset.due=n.due;
-   const c=el('input');c.type='checkbox';c.id='c-'+n.id;c.checked=n.done;c.ariaLabel=p?'Benutzt':'Erledigt';
+   const c=el('input');c.type='checkbox';c.id='c-'+n.id;c.checked=n.done;c.ariaLabel=p?'Used':'Done';
    row.dataset.key=col+n.id;
    c.onchange=()=>{c.disabled=true;row.classList.toggle('done',c.checked);
     setTimeout(()=>ref.update({done:c.checked}).catch(()=>{c.disabled=false;c.checked=n.done;row.classList.toggle('done',n.done);fail()}),calm.matches?0:220)};
    const lines=n.text.split('\n');
    const sp=el('span',p?'':'title',p?n.text:lines[0]);
    const meta=[];
-   if(n.due)meta.push((late?'Überfällig: ':'')+new Date(n.due).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}));
-   if(team&&n.by)meta.push('von '+(names[n.by]||'…'));
+   if(n.due)meta.push((late?'Overdue: ':'')+new Date(n.due).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}));
+   if(team&&n.by)meta.push('by '+(names[n.by]||'…'));
    if(p&&meta.length)sp.append(el('small','',meta.join(' · ')));
    row.append(c,sp);
    if(p)row.classList.add('prompt');
    else{
-    const detail=el('div','detail',[lines.slice(1).join('\n').trim(),n.info,meta.join(' · ')].filter(Boolean).join('\n\n')||'Keine weiteren Infos.');
+    const detail=el('div','detail',[lines.slice(1).join('\n').trim(),n.info,meta.join(' · ')].filter(Boolean).join('\n\n')||'No further details.');
     const chev=el('div','chev','›');row.append(chev,detail);
     const set=on=>{row.classList.toggle('open',on);detail.hidden=!on;sp.setAttribute('aria-expanded',on)};
     const toggle=()=>{const on=!opened.has(n.id);on?opened.add(n.id):opened.delete(n.id);set(on);if(on)appear(detail,0,-4)};
     sp.tabIndex=0;sp.setAttribute('role','button');set(opened.has(n.id));
     sp.onclick=chev.onclick=toggle;sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}}
-   if(p){const acts=el('div','acts'),copy=el('button','','Kopieren');
-    copy.onclick=async()=>{try{await navigator.clipboard.writeText(n.text);copy.textContent='Kopiert'}catch{sp.style.userSelect='text';getSelection().selectAllChildren(sp);copy.textContent='Markiert, bitte selbst kopieren'}};
+   if(p){const acts=el('div','acts'),copy=el('button','','Copy');
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(n.text);copy.textContent='Copied'}catch{sp.style.userSelect='text';getSelection().selectAllChildren(sp);copy.textContent='Selected, please copy it yourself'}};
     acts.append(copy);
     row.append(acts)}
-   if(tab==='notes'){const acts=el('div','acts'),b=el('button','',n.todo?'Von To-do-Liste nehmen':'Auf To-do-Liste');
+   if(tab==='notes'){const acts=el('div','acts'),b=el('button','',n.todo?'Remove from to-dos':'Add to to-dos');
     b.onclick=()=>ref.update({todo:!n.todo}).catch(fail);acts.append(b);row.append(acts)}
    swipeable(row,col,n);
    box.append(row);
@@ -332,7 +332,7 @@ function render(){
  if(!ready){for(const k of ['notes','prompts','teamnotes','teamprompts'])data[k].forEach(n=>seen.add(k+n.id));ready=true}
  else items.forEach(n=>seen.add(col+n.id));
 }
-// App-Icon: zwei orange Striche auf cremigem Weiß.
+// App icon: two orange strokes on cream white.
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
  g.fillStyle='#F5F4ED';g.beginPath();g.roundRect(8,8,240,240,56);g.fill();
  g.strokeStyle='#C5623F';g.lineCap='round';g.lineWidth=46;
@@ -345,15 +345,15 @@ async function setupDesktop(){
  const info=m=>$('info').textContent=m;
  if(await desktop.install?.state()==='available'){
   $('pc').hidden=$('install').hidden=false;
-  $('install').onclick=()=>desktop.install.request().catch(()=>info('Installation nicht möglich.'));
+  $('install').onclick=()=>desktop.install.request().catch(()=>info('Installation not possible.'));
  }
 }
 (async()=>{
 mode();
 $('f').onsubmit=e=>e.preventDefault();
-const t=setTimeout(()=>say('Laden dauert zu lange.'),10000);
+const t=setTimeout(()=>say('Loading is taking too long.'),10000);
 db=window.claude?await claude.use('db'):null;
-if(!db){clearTimeout(t);say('Speicher nicht verfügbar. Bitte angemeldet in Claude öffnen.');return}
+if(!db){clearTimeout(t);say('Storage unavailable. Please open this while signed in to Claude.');return}
 $('tn').onclick=()=>switchTab('notes');
 $('tp').onclick=()=>switchTab('prompts');
 $('tt').onclick=()=>switchTab('todo');
@@ -366,13 +366,13 @@ setupDialogs();
 setupDesktop().catch(()=>{});
 user=await claude.use('user');
 $('sme').onclick=()=>setScope('me');$('steam').onclick=()=>setScope('team');
-// Wer nicht Owner ist, sieht nur den Team-Bereich.
+// Anyone who is not the owner only sees the team area.
 const loaded=()=>{if(Object.values(data).every(Boolean)){clearTimeout(t);
   if(denied){$('scope').hidden=true;setScope('team')}}
  render();resolveNames()};
 for(const name of Object.keys(data))db.collection(name).onSnapshot(s=>{
  data[name]=s.docs.map(d=>({id:d.id,...d.data()}));loaded()},()=>{
- if(name.startsWith('team')){clearTimeout(t);say('Laden fehlgeschlagen. Bitte neu öffnen.');return}
+ if(name.startsWith('team')){clearTimeout(t);say('Loading failed. Please reopen.');return}
  denied=true;data[name]=[];loaded()});
 })();
 </script></body></html>
