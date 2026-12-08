@@ -1,0 +1,18 @@
+{
+  "name": "Relay Workflow",
+  "icon": "notes",
+  "tagline": "Notizen, To-dos und Pre-Prompts an einem Ort.",
+  "features": ["Notizen nach Kategorie", "To-dos mit Fälligkeit", "Pre-Prompts zum Kopieren", "Privat und Team", "Wischen zum Bearbeiten"],
+  "capabilities": {
+    "db": {
+      "rules": [
+        { "path": "notes", "read": "owner", "write": "owner" },
+        { "path": "prompts", "read": "owner", "write": "owner" },
+        { "path": "teamnotes", "read": "interact", "write": "interact" },
+        { "path": "teamprompts", "read": "interact", "write": "interact" }
+      ]
+    },
+    "desktop": {},
+    "user": { "scopes": ["profile"] }
+  }
+}
