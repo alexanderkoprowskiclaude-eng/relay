@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay Workflow</title>
+<meta name="claude:search" content="Relay Workflow is a lean notes app with notes by category, to-dos with due dates and pre-prompts to copy. Keep entries private or with your team, and swipe to edit or delete them. Light and dark themes.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Sans+3:wght@400;600&display=swap">
@@ -9,6 +10,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ok:#7fc08f;--soon:#e8a94d;--bg:#262624;--card:#30302e;--fg:#ece8de;--mut:#a8a296;--line:#3e3d39;--acc:#d97757;--warn:#f08a80;--shadow:#0009;--toast:#3a3936}}
 :root[data-theme=dark]{color-scheme:dark;--ok:#7fc08f;--soon:#e8a94d;--bg:#262624;--card:#30302e;--fg:#ece8de;--mut:#a8a296;--line:#3e3d39;--acc:#d97757;--warn:#f08a80;--shadow:#0009;--toast:#3a3936}
 :root[data-theme=light]{color-scheme:light}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 :root{
 --head:"Source Serif 4",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 var(--body)}
@@ -115,7 +117,11 @@ const $=id=>document.getElementById(id);
 // Light/dark: without a saved choice, the system setting applies.
 const setTheme=t=>{const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme};
 try{setTheme(localStorage.getItem('relay-theme'))}catch(e){}
-$('theme').onclick=()=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(e){}};
+$('theme').onclick=e=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';
+  const apply=()=>{setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(x){}};
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return}
+  const q=e.currentTarget.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  try{document.startViewTransition(apply).ready.then(()=>r.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(x){apply()}};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const data={notes:null,prompts:null,teamnotes:null,teamprompts:null};
 let tab='notes',db=null,scope='me',user=null,denied=false;const names={};
