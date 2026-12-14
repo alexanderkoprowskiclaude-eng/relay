@@ -36,6 +36,21 @@ Light is the default; dark follows the system or the theme toggle.
 
 Round 40px button at the right of the h1 (`h1{display:flex}`, `#theme{margin-left:auto}`), icon a half-filled circle, `aria-label="Light or dark"`. It sets `data-theme="light|dark"` on `<html>` and stores it in `localStorage('relay-theme')`; with no choice, the system setting applies.
 
+**Switch animation:** the new theme grows as a circle from the button across the whole page (View Transitions, 650 ms, `cubic-bezier(.4,0,.2,1)`). Without `startViewTransition` or with reduced motion, switch instantly:
+
+```css
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+```
+```js
+$('theme').onclick=e=>{const r=document.documentElement,t=(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';
+  const apply=()=>{setTheme(t);try{localStorage.setItem('relay-theme',t)}catch(x){}};
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return}
+  const q=e.currentTarget.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  try{document.startViewTransition(apply).ready.then(()=>r.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(x){apply()}};
+```
+
+**Same in both themes:** the logo, app icon, drawing paper (`--paper`) and accents baked into images use fixed colors, never theme variables. Only backgrounds, text, lines and shadows switch.
+
 ## Details
 
 - **Lots of air:** generous spacing (sections 28–40px, card padding 14–18px); fewer elements per screen.
@@ -62,7 +77,7 @@ Round 40px button at the right of the h1 (`h1{display:flex}`, `#theme{margin-lef
 - **Toast with undo:** above the bar, 14px radius, visible 3.5 s. Delete right away and offer undo, rather than "Are you sure?" prompts.
 - **Custom pickers instead of native ones:** date/time as a calendar with scroll wheels, selects as a card-style menu. The native field stays hidden as the value store.
 - **Icons:** inline SVG, `viewBox="0 0 24 24"`, `fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`, `aria-hidden="true"`. One path per icon, no icon library.
-- **App logo:** cream square `#F5F4ED` with a 56/256 (≈22 %) radius and terracotta `#C5623F` strokes with round caps. For the desktop app, draw it on a canvas and call `desktop.app.dock.setIcon()`.
+- **App logo:** cream square `#F5F4ED` with a 56/256 (≈22 %) radius and terracotta `#C5623F` strokes with round caps. The same tile in light and dark: never invert it, never color it with `currentColor` or a variable. Inline SVG at the left of the h1 (≈42 px, `flex:none`, `aria-hidden="true"`). On light paper the tile blends into the background, so give it a hairline there (`box-shadow:0 0 0 1px var(--line)` on the SVG, matching `border-radius`). The desktop app gets exactly the same drawing via canvas and `desktop.app.dock.setIcon()`; `thumb.png` (1200×630) shows it large on `#F5F4ED`.
 
 ## Motion
 
@@ -72,6 +87,11 @@ Round 40px button at the right of the h1 (`h1{display:flex}`, `#theme{margin-lef
 - Touch gestures: swipe left reveals edit/delete; a long press (≈600 ms) asks to delete or lifts objects (shadow, `scale(1.08–1.12)`, `navigator.vibrate(30)`).
 - Always add `@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}` and check `matchMedia('(prefers-reduced-motion:reduce)')` in JS.
 - Do not redraw unchanged data, or running animations get cut off.
+- **Small menus** (e.g. a selection menu above an object): `.18s cubic-bezier(.3,.7,.2,1)` from `translateY(6px)` + `opacity:0`, 50 px buttons with icon above label; accent fill while pressed.
+- **Selection:** the selected object glows softly in the accent color (soft shadow around the shape, pulsing `2.6s ease-in-out infinite` between 60 % and 100 % opacity); no pulse with reduced motion.
+- **Zoom/pan:** only button zoom animates (`.26s cubic-bezier(.3,.7,.2,1)`); pinch and mouse wheel follow directly with no delay.
+- **Status lines** enter with `opacity:0, translateY(6px)` → 0 over 240 ms.
+- **Fixed colors in animations** only where needed (a loupe with a white ring, a dark label); otherwise always `var(--card)`, `var(--line)`, `var(--shadow)`, so light and dark feel the same.
 
 ## Polish
 
